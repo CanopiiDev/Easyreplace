@@ -21,7 +21,7 @@ public abstract class MixinWorldRenderer
             at = @At("HEAD"), cancellable = true)
     private static void uselessxray$fullBright(BlockRenderView world, BlockState state, BlockPos pos, CallbackInfoReturnable<Integer> cir)
     {
-        if (XrayState.isActive())
+        if (XrayState.isXray())
         {
             cir.setReturnValue(LightmapTextureManager.MAX_LIGHT_COORDINATE);
         }

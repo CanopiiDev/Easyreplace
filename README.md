@@ -5,7 +5,7 @@ Fabric client-mods voor **Minecraft 1.21.4**. Elke mod staat in een eigen map en
 | Mod | Wat het doet |
 |---|---|
 | [Fenix Litematica Addon](litematica-addon/README.md) | Litematica Easy Place zet een vervangend blok: dirt voor gras, cobblestone voor stone, ... (aan/uit met M + X) |
-| [UselessXray](uselessxray/README.md) | X-ray voor gewone resources (dirt, zand, klei, ...): kies per blok wat je wilt zien. Ores kunnen niet. |
+| [UselessXray](uselessxray/README.md) | Gewone resources (dirt, zand, klei, ...) in kleur door muren heen zien (highlight) of als x-ray. Ores kunnen niet. |
 
 ## Bouwen
 ```

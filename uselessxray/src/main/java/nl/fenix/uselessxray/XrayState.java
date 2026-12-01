@@ -12,7 +12,7 @@ import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 
 /**
- * Of de x-ray aan staat en welke blokken zichtbaar blijven. Wordt gelezen vanaf de chunk-bouw-threads,
+ * Of UselessXray aan staat (en in welke modus) en welke blokken getoond worden. Wordt gelezen vanaf de chunk-bouw-threads,
  * dus de velden zijn volatile en de set wordt alleen in zijn geheel vervangen.
  */
 public final class XrayState
@@ -22,7 +22,12 @@ public final class XrayState
     private static volatile Set<Block> blocks = Set.of();
     /** Wat getekend wordt: de aangezette blokken plus varianten met hetzelfde item (bv. wall torch bij torch). */
     private static volatile Set<Block> visible = Set.of();
+    private static volatile Mode mode = Mode.HIGHLIGHT;
+    private static volatile int radius = 32;
     private static boolean savedChunkCulling = true;
+
+    /** Radius-keuzes in het menu (blokken). */
+    public static final int[] RADII = {16, 32, 48, 64};
 
     private XrayState()
     {
@@ -33,10 +38,57 @@ public final class XrayState
         return active;
     }
 
+    /** Klassieke x-ray actief (alleen dan grijpen de render-mixins in). */
+    public static boolean isXray()
+    {
+        return active && mode == Mode.XRAY;
+    }
+
+    public static boolean isHighlight()
+    {
+        return active && mode == Mode.HIGHLIGHT;
+    }
+
+    public static Mode mode()
+    {
+        return mode;
+    }
+
+    public static int radius()
+    {
+        return radius;
+    }
+
+    public static void setRadius(int blocks)
+    {
+        radius = Math.max(8, Math.min(128, blocks));
+        HighlightScanner.reset();
+    }
+
+    /** Wisselt de modus; staat hij aan, dan wordt hij in de nieuwe modus opnieuw aangezet. */
+    public static void setMode(Mode newMode)
+    {
+        if (newMode == mode)
+        {
+            return;
+        }
+
+        boolean wasActive = active;
+        setActive(false);
+        mode = newMode;
+        setActive(wasActive);
+    }
+
     /** Blijft dit blok zichtbaar terwijl de x-ray aan staat? */
     public static boolean shows(BlockState state)
     {
         return visible.contains(state.getBlock());
+    }
+
+    /** De blokken die getoond worden (aangezet + varianten met hetzelfde item). */
+    public static Set<Block> visibleBlocks()
+    {
+        return visible;
     }
 
     public static boolean isSelected(Block block)
@@ -84,8 +136,9 @@ public final class XrayState
 
         blocks = Set.copyOf(result);
         visible = Set.copyOf(shown);
+        HighlightScanner.reset();
 
-        if (active)
+        if (isXray())
         {
             reloadWorld();
         }
@@ -121,16 +174,28 @@ public final class XrayState
         {
             // Tags zijn pas bekend in een wereld: filter ores nog een keer
             setBlocks(Set.copyOf(blocks));
-            savedChunkCulling = mc.chunkCullingEnabled;
-            mc.chunkCullingEnabled = false; // anders worden grotten achter "onzichtbare" steen weggelaten
+        }
+
+        if (mode == Mode.XRAY)
+        {
+            if (on)
+            {
+                savedChunkCulling = mc.chunkCullingEnabled;
+                mc.chunkCullingEnabled = false; // anders worden grotten achter "onzichtbare" steen weggelaten
+            }
+            else
+            {
+                mc.chunkCullingEnabled = savedChunkCulling;
+            }
+
+            active = on;
+            reloadWorld();
         }
         else
         {
-            mc.chunkCullingEnabled = savedChunkCulling;
+            active = on;
+            HighlightScanner.reset();
         }
-
-        active = on;
-        reloadWorld();
     }
 
     /** Chunks opnieuw bouwen. Bij een lijstwijziging alleen nodig als de x-ray aan staat. */

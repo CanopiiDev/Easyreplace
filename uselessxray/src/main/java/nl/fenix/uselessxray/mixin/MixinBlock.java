@@ -19,7 +19,7 @@ public abstract class MixinBlock
     private static void uselessxray$shouldDrawSide(BlockState state, BlockState otherState, Direction side,
                                                    CallbackInfoReturnable<Boolean> cir)
     {
-        if (XrayState.isActive() && XrayState.shows(state) && otherState.getBlock() != state.getBlock())
+        if (XrayState.isXray() && XrayState.shows(state) && otherState.getBlock() != state.getBlock())
         {
             cir.setReturnValue(true);
         }

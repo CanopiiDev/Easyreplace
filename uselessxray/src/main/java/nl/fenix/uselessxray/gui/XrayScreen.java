@@ -63,27 +63,39 @@ public class XrayScreen extends Screen
         this.search.setChangedListener(text -> this.refill());
         this.addDrawableChild(this.search);
 
-        this.list = new BlockList(this.client, this.width, this.height - 80, 48, 22);
+        this.list = new BlockList(this.client, this.width, this.height - 106, 48, 22);
         this.addDrawableChild(this.list);
 
-        int y = this.height - 28;
-        int x = this.width / 2 - 206;
-        this.xrayButton = this.addDrawableChild(ButtonWidget.builder(xrayText(), b -> {
-            UselessXray.toggle(this.client);
-            b.setMessage(xrayText());
-        }).dimensions(x, y, 100, 20).build());
+        int x = this.width / 2 - 154;
+        int row1 = this.height - 52;
+        int row2 = this.height - 28;
+        this.addDrawableChild(ButtonWidget.builder(modeText(), b -> {
+            XrayState.setMode(XrayState.mode().next());
+            XrayConfig.save();
+            b.setMessage(modeText());
+        }).dimensions(x, row1, 100, 20).build());
+        this.addDrawableChild(ButtonWidget.builder(radiusText(), b -> {
+            XrayState.setRadius(nextRadius(XrayState.radius()));
+            XrayConfig.save();
+            b.setMessage(radiusText());
+        }).dimensions(x + 104, row1, 100, 20).build());
         this.filterButton = this.addDrawableChild(ButtonWidget.builder(filterText(), b -> {
             this.onlySelected = !this.onlySelected;
             b.setMessage(filterText());
             this.refill();
-        }).dimensions(x + 104, y, 100, 20).build());
+        }).dimensions(x + 208, row1, 100, 20).build());
+
+        this.xrayButton = this.addDrawableChild(ButtonWidget.builder(xrayText(), b -> {
+            UselessXray.toggle(this.client);
+            b.setMessage(xrayText());
+        }).dimensions(x, row2, 100, 20).build());
         this.addDrawableChild(ButtonWidget.builder(Text.translatable("uselessxray.gui.clear"), b -> {
             XrayState.setBlocks(List.of());
             XrayConfig.save();
             this.refill();
-        }).dimensions(x + 208, y, 100, 20).build());
+        }).dimensions(x + 104, row2, 100, 20).build());
         this.addDrawableChild(ButtonWidget.builder(ScreenTexts.DONE, b -> this.close())
-                .dimensions(x + 312, y, 100, 20).build());
+                .dimensions(x + 208, row2, 100, 20).build());
 
         this.refill();
         this.setInitialFocus(this.search);
@@ -92,6 +104,29 @@ public class XrayScreen extends Screen
     private Text xrayText()
     {
         return Text.translatable("uselessxray.gui.xray", XrayState.isActive() ? ScreenTexts.ON : ScreenTexts.OFF);
+    }
+
+    private static Text modeText()
+    {
+        return Text.translatable("uselessxray.gui.mode", Text.translatable(UselessXray.modeKey(XrayState.mode())));
+    }
+
+    private static Text radiusText()
+    {
+        return Text.translatable("uselessxray.gui.radius", XrayState.radius());
+    }
+
+    private static int nextRadius(int current)
+    {
+        for (int radius : XrayState.RADII)
+        {
+            if (radius > current)
+            {
+                return radius;
+            }
+        }
+
+        return XrayState.RADII[0];
     }
 
     private Text filterText()

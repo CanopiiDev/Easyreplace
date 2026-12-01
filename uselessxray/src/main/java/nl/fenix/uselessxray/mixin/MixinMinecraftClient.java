@@ -16,7 +16,7 @@ public abstract class MixinMinecraftClient
     @Inject(method = "isAmbientOcclusionEnabled", at = @At("HEAD"), cancellable = true)
     private static void uselessxray$noAo(CallbackInfoReturnable<Boolean> cir)
     {
-        if (XrayState.isActive())
+        if (XrayState.isXray())
         {
             cir.setReturnValue(false);
         }

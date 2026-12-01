@@ -17,7 +17,7 @@ import net.minecraft.block.Block;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
 
-/** {@code config/uselessxray.json}: welke blokken zichtbaar blijven. */
+/** {@code config/uselessxray.json}: welke blokken getoond worden, de modus (highlight/xray) en het bereik. */
 public final class XrayConfig
 {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -33,6 +33,8 @@ public final class XrayConfig
     private static final class Data
     {
         List<String> blocks = new ArrayList<>(DEFAULT_BLOCKS);
+        String mode = Mode.HIGHLIGHT.name();
+        int radius = 32;
     }
 
     private static Path file()
@@ -81,6 +83,16 @@ public final class XrayConfig
         }
 
         XrayState.setBlocks(blocks);
+        XrayState.setRadius(data.radius);
+
+        try
+        {
+            XrayState.setMode(Mode.valueOf(String.valueOf(data.mode).toUpperCase(java.util.Locale.ROOT)));
+        }
+        catch (IllegalArgumentException e)
+        {
+            UselessXray.LOGGER.warn("Onbekende modus '{}' in uselessxray.json, highlight wordt gebruikt", data.mode);
+        }
     }
 
     public static void save()
@@ -95,6 +107,8 @@ public final class XrayConfig
                 .map(block -> Registries.BLOCK.getId(block).toString())
                 .sorted()
                 .toList();
+        data.mode = XrayState.mode().name().toLowerCase(java.util.Locale.ROOT);
+        data.radius = XrayState.radius();
 
         try
         {

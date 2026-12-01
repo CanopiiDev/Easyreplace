@@ -26,7 +26,7 @@ public abstract class MixinSectionBuilder
     private boolean uselessxray$renderBlock(BlockRenderManager manager, BlockState state, BlockPos pos, BlockRenderView world,
                                             MatrixStack matrices, VertexConsumer consumer, boolean cull, Random random)
     {
-        return !XrayState.isActive() || XrayState.shows(state);
+        return !XrayState.isXray() || XrayState.shows(state);
     }
 
     @WrapWithCondition(method = "build", at = @At(value = "INVOKE",
@@ -34,13 +34,13 @@ public abstract class MixinSectionBuilder
     private boolean uselessxray$renderFluid(BlockRenderManager manager, BlockPos pos, BlockRenderView world, VertexConsumer consumer,
                                             BlockState blockState, FluidState fluidState)
     {
-        return !XrayState.isActive() || XrayState.shows(fluidState.getBlockState());
+        return !XrayState.isXray() || XrayState.shows(fluidState.getBlockState());
     }
 
     @WrapWithCondition(method = "build", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/render/chunk/SectionBuilder;addBlockEntity(Lnet/minecraft/client/render/chunk/SectionBuilder$RenderData;Lnet/minecraft/block/entity/BlockEntity;)V"))
     private boolean uselessxray$addBlockEntity(SectionBuilder builder, SectionBuilder.RenderData data, BlockEntity blockEntity)
     {
-        return !XrayState.isActive() || XrayState.shows(blockEntity.getCachedState());
+        return !XrayState.isXray() || XrayState.shows(blockEntity.getCachedState());
     }
 }
