@@ -1,0 +1,14 @@
+{
+  "key.categories.uselessxray": "UselessXray",
+  "key.uselessxray.toggle": "X-ray aan/uit",
+  "key.uselessxray.menu": "Blokkenmenu openen",
+  "uselessxray.message.on": "UselessXray AAN (%s blokken)",
+  "uselessxray.message.off": "UselessXray UIT",
+  "uselessxray.gui.title": "UselessXray - welke blokken wil je zien?",
+  "uselessxray.gui.search": "Zoeken...",
+  "uselessxray.gui.count": "%s aan",
+  "uselessxray.gui.xray": "X-ray: %s",
+  "uselessxray.gui.filter.all": "Toon: alles",
+  "uselessxray.gui.filter.selected": "Toon: alleen aan",
+  "uselessxray.gui.clear": "Alles uit"
+}

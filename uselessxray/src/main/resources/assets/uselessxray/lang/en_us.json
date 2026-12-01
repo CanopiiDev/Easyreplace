@@ -1,0 +1,14 @@
+{
+  "key.categories.uselessxray": "UselessXray",
+  "key.uselessxray.toggle": "Toggle X-ray",
+  "key.uselessxray.menu": "Open block menu",
+  "uselessxray.message.on": "UselessXray ON (%s blocks)",
+  "uselessxray.message.off": "UselessXray OFF",
+  "uselessxray.gui.title": "UselessXray - which blocks do you want to see?",
+  "uselessxray.gui.search": "Search...",
+  "uselessxray.gui.count": "%s on",
+  "uselessxray.gui.xray": "X-ray: %s",
+  "uselessxray.gui.filter.all": "Show: all",
+  "uselessxray.gui.filter.selected": "Show: only on",
+  "uselessxray.gui.clear": "All off"
+}

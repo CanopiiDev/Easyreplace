@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "uselessxray",
+  "version": "${version}",
+  "name": "UselessXray",
+  "description": "X-ray voor gewone resources: zet dirt, zand, klei, grind enz. aan en zie ze door de wereld heen. Ores kunnen niet.",
+  "authors": ["FenixKingdom"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["nl.fenix.uselessxray.UselessXray"]
+  },
+  "mixins": ["uselessxray.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.4",
+    "fabric-api": "*"
+  },
+  "conflicts": {
+    "sodium": "*"
+  }
+}

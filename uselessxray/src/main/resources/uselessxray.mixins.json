@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "nl.fenix.uselessxray.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MixinBlock",
+    "MixinMinecraftClient",
+    "MixinSectionBuilder",
+    "MixinWorldRenderer"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

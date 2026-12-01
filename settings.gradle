@@ -8,4 +8,7 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'FenixLitematicaAddon'
+rootProject.name = 'Easyreplace'
+
+include 'litematica-addon'
+include 'uselessxray'

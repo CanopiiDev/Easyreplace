@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "uselessxray-gametest",
+  "version": "1.0.0",
+  "name": "UselessXray gametest",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["nl.fenix.uselessxray.test.XrayClientGameTest"]
+  },
+  "depends": {
+    "uselessxray": "*"
+  }
+}

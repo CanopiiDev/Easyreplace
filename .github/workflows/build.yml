@@ -20,4 +20,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: fenix-litematica-addon
-          path: build/libs/*.jar
+          path: litematica-addon/build/libs/*.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uselessxray
+          path: uselessxray/build/libs/*.jar
