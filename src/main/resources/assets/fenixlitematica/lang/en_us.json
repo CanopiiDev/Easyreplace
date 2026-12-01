@@ -1,0 +1,16 @@
+{
+    "fenixlitematica.gui.title.configs": "Fenix Litematica Addon - Configs",
+    "fenixlitematica.hotkeys.category.generic": "Generic",
+
+    "fenixlitematica.config.generic.name.easyPlaceSubstitutions": "easyPlaceSubstitutions",
+    "fenixlitematica.config.generic.prettyName.easyPlaceSubstitutions": "Easy Place Substitutions",
+    "fenixlitematica.config.generic.comment.easyPlaceSubstitutions": "When enabled, Easy Place places the replacement from the list\n(e.g. dirt where the schematic has grass).\nIf you hold the original block, that one is used.\nDefault hotkey: M + X",
+
+    "fenixlitematica.config.generic.name.substitutionList": "substitutionList",
+    "fenixlitematica.config.generic.prettyName.substitutionList": "Substitution List",
+    "fenixlitematica.config.generic.comment.substitutionList": "One line per substitution: schematic block -> item to place\ne.g. minecraft:grass_block -> minecraft:dirt\nminecraft: is optional, # = comment.",
+
+    "fenixlitematica.config.generic.name.openConfigGui": "openConfigGui",
+    "fenixlitematica.config.generic.prettyName.openConfigGui": "Open Config Menu",
+    "fenixlitematica.config.generic.comment.openConfigGui": "Opens this config menu (default M + Z)"
+}

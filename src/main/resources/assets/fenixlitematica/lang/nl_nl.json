@@ -1,0 +1,16 @@
+{
+    "fenixlitematica.gui.title.configs": "Fenix Litematica Addon - Instellingen",
+    "fenixlitematica.hotkeys.category.generic": "Algemeen",
+
+    "fenixlitematica.config.generic.name.easyPlaceSubstitutions": "easyPlaceSubstitutions",
+    "fenixlitematica.config.generic.prettyName.easyPlaceSubstitutions": "Vervangen bij Easy Place",
+    "fenixlitematica.config.generic.comment.easyPlaceSubstitutions": "Aan: Easy Place zet het vervangende blok uit de lijst\n(bv. dirt waar het schematic gras heeft).\nHeb je het originele blok in je hand, dan wordt dat gebruikt.\nStandaard-sneltoets: M + X",
+
+    "fenixlitematica.config.generic.name.substitutionList": "substitutionList",
+    "fenixlitematica.config.generic.prettyName.substitutionList": "Vervangingslijst",
+    "fenixlitematica.config.generic.comment.substitutionList": "Eén regel per vervanging: schematic-blok -> item dat je plaatst\nbv. minecraft:grass_block -> minecraft:dirt\nminecraft: mag je weglaten, # = opmerking.",
+
+    "fenixlitematica.config.generic.name.openConfigGui": "openConfigGui",
+    "fenixlitematica.config.generic.prettyName.openConfigGui": "Instellingen openen",
+    "fenixlitematica.config.generic.comment.openConfigGui": "Opent dit instellingenmenu (standaard M + Z)"
+}

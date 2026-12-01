@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "fenixlitematica",
+  "version": "${version}",
+  "name": "Fenix Litematica Addon",
+  "description": "Addon voor Litematica: Easy Place zet een vervangend blok (bv. dirt voor gras, cobblestone voor stone). Aan/uit met een sneltoets.",
+  "authors": ["FenixKingdom"],
+  "environment": "client",
+  "entrypoints": {
+    "main": ["nl.fenix.litematica.FenixLitematica"]
+  },
+  "mixins": ["fenixlitematica.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.4",
+    "malilib": ">=0.23.0-",
+    "litematica": ">=0.21.0- <0.22"
+  }
+}
